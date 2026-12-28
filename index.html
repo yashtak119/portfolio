@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Tank, software developer</title>
+<meta name="description" content="Yash Tank is an electronics and communication engineering student at JIIT Noida who builds with Python, C++ and language models.">
+<meta property="og:title" content="Yash Tank, software developer">
+<meta property="og:description" content="Projects, skills and contact details. Includes a pathfinder you can play with.">
+<meta name="theme-color" content="#2312D2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%232312D2'/%3E%3Cpath d='M1 6h3V2h3' fill='none' stroke='%23FFE45C' stroke-width='1.4'/%3E%3C/svg%3E">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Handjet:wght@400..900&family=Hanken+Grotesk:wght@400..900&display=swap");
+
+:root{
+  --blue:#2312D2; --ink:#120B45; --paper:#F2F3FC; --rule:#C9CBEA; --soft:#4B4680;
+  --violet:#6A1BE0; --pink:#D3128F; --red:#F0304F; --orange:#FF6B1F; --sun:#FFE45C;
+  --gutter:clamp(20px,4.5vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:2px}
+a:hover{text-decoration-color:var(--pink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:12px;z-index:5;background:var(--sun);color:var(--ink);padding:10px 16px}
+
+/* Hero */
+.hero{background:var(--blue);color:#fff}
+.hero :focus-visible,.contact :focus-visible{outline-color:var(--sun)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px var(--gutter)}
+.top a{text-decoration:none;font-weight:600;font-size:17px;padding:6px 0}
+.top a:hover{text-decoration:underline;text-decoration-color:var(--sun)}
+.top ul{display:flex;gap:clamp(16px,2.6vw,36px);list-style:none}
+#field{display:block;width:100%;height:56vh;cursor:crosshair;touch-action:pan-y}
+#field.grab{cursor:grab}
+.play{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:18px var(--gutter) 0}
+.play button{font:600 16px/1 "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 18px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.play button:hover{background:#ffffff26}
+.play button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.play output{font-size:16px;margin-left:6px;font-variant-numeric:tabular-nums}
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end;padding:clamp(40px,6vw,76px) var(--gutter) clamp(48px,6vw,84px)}
+h1{font-weight:700;font-size:clamp(34px,4.6vw,66px);line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+.intro p{max-width:44ch}
+.intro p+p{margin-top:14px}
+.intro a{font-weight:600}
+
+/* Sections */
+main section{padding:clamp(64px,8vw,120px) var(--gutter) 0}
+h2{font-family:"Handjet",monospace;font-weight:700;font-size:clamp(54px,7vw,96px);line-height:.9;color:var(--blue);margin-bottom:clamp(28px,4vw,52px)}
+h3{font-weight:700;font-size:clamp(26px,2.6vw,36px);line-height:1.15;letter-spacing:-.015em}
+.when{color:var(--soft);font-size:16px;margin-top:6px}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px;font-weight:600}
+.links a{padding:6px 0}
+
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px clamp(32px,6vw,96px)}
+.lead .copy{max-width:62ch}
+.cin{margin:clamp(32px,4vw,56px) 0 0}
+.cin ol{display:grid;grid-template-columns:1.4fr 5fr 2.5fr 4fr 3.2fr 6fr;gap:6px;list-style:none}
+.cin b{display:grid;place-items:center;height:clamp(84px,10vw,148px);font:700 clamp(50px,7.4vw,112px)/1 "Handjet",monospace;color:#fff;background:var(--c);letter-spacing:.02em}
+.cin span{display:block;margin-top:10px;font-size:16px;line-height:1.35}
+.cin figcaption{margin-top:18px;color:var(--soft);font-size:16px}
+
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px clamp(32px,6vw,96px);margin-top:clamp(56px,7vw,100px);padding-top:clamp(40px,5vw,64px);border-top:2px solid var(--ink)}
+.pair p.copy{margin-top:16px;max-width:56ch}
+.steps{margin-top:24px;list-style:none;counter-reset:s;border-bottom:1px solid var(--rule)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;align-items:center;padding:11px 0;border-top:1px solid var(--rule)}
+.steps li::before{content:counter(s);font:700 38px/1 "Handjet",monospace;color:var(--pink)}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.versus canvas{display:block;width:100%;aspect-ratio:21/15;background:var(--blue)}
+.versus figcaption{margin-top:8px;font-size:16px;line-height:1.4}
+.also{margin-top:clamp(48px,6vw,80px);padding-top:22px;border-top:2px solid var(--ink);max-width:none}
+.also p{max-width:76ch}
+
+.rows{border-bottom:1px solid var(--rule)}
+.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:4px clamp(24px,4vw,64px);padding:20px 0;border-top:1px solid var(--rule)}
+.rows dt{font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,6vw,96px)}
+.two p{margin-top:16px;max-width:56ch}
+.school{display:grid;grid-template-columns:1fr auto;gap:0 24px;padding:18px 0;border-top:1px solid var(--rule)}
+.school:first-of-type{border-top:0;padding-top:0}
+.school strong{font-size:20px;line-height:1.3}
+.school .mark{font:700 46px/.9 "Handjet",monospace;color:var(--pink);text-align:right;grid-row:span 2;align-self:center}
+.school span{color:var(--soft);font-size:16px}
+
+.contact{margin-top:clamp(80px,10vw,140px);background:var(--blue);color:#fff;padding:clamp(64px,8vw,110px) var(--gutter) 36px}
+.contact h2{color:#fff;margin-bottom:20px}
+.contact>p{max-width:52ch}
+.mail{display:inline-block;margin:26px 0 8px;font-weight:700;font-size:clamp(25px,5vw,68px);line-height:1.15;letter-spacing:-.025em;text-decoration-color:var(--sun);text-decoration-thickness:.07em}
+.mail:hover{color:var(--sun)}
+.contact .links a:hover,.intro a:hover{text-decoration-color:var(--sun)}
+footer{margin-top:clamp(56px,7vw,96px);font-size:16px}
+
+@media (max-width:820px){
+  body{font-size:17px}
+  .intro,.lead,.pair,.two{grid-template-columns:minmax(0,1fr)}
+  .two>div+div{margin-top:72px}
+  .rows>div{grid-template-columns:1fr}
+  .cin ol{grid-template-columns:1fr}
+  .cin li{display:grid;grid-template-columns:172px 1fr;gap:16px;align-items:center}
+  .cin b{height:60px;font-size:48px}
+  .cin span{margin:0}
+  .play output{flex-basis:100%;margin:4px 0 0;min-height:3.2em}
+}
+@media (max-width:560px){
+  .top ul li:nth-child(-n+3):not(:first-child){display:none}
+  .play button{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.play,.top ul{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="hero">
+  <nav class="top" aria-label="Main">
+    <a href="#top" id="top">Yash Tank</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#background">Background</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <canvas id="field" tabindex="0" role="img" aria-label="A grid where the name Yash Tank forms the walls of a maze and a search finds a way around it. Arrow keys move the finish point."></canvas>
+
+  <div class="play">
+    <button type="button" id="bfs" aria-pressed="true">Breadth-first</button>
+    <button type="button" id="dfs" aria-pressed="false">Depth-first</button>
+    <button type="button" id="reset">Reset</button>
+    <output id="status" aria-live="polite"></output>
+  </div>
+
+  <div class="intro">
+    <h1>I’m Yash. I build software with Python, C++ and language models.</h1>
+    <div>
+      <p>That’s a real search finding its way around my name. Draw walls on it, or drag either yellow marker, and it finds a new path.</p>
+      <p>I’m an electronics and communication student at JIIT Noida, graduating in 2027 and <a href="#contact">open to internships and entry-level roles</a>.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article>
+      <div class="lead">
+        <div>
+          <h3>CIN and LLPIN checker</h3>
+          <p class="when">December 2026, React</p>
+          <div class="links">
+            <a href="https://yashtak119.github.io/cin-checker/">Open the checker</a>
+            <a href="https://github.com/yashtak119/cin-checker">See the code</a>
+          </div>
+        </div>
+        <p class="copy">Every Indian company has a 21-character number, and one wrong letter breaks it. Paste up to 10,000 of them and this page shows which are written correctly, every mistake in the ones that aren’t, and what each part means. It runs entirely in the browser and has 156 automated tests. I made it as a take-home project for FileSure.</p>
+      </div>
+      <figure class="cin">
+        <ol>
+          <li style="--c:#2312D2"><b>L</b><span>Listed</span></li>
+          <li style="--c:#6A1BE0"><b>17110</b><span>Industry code</span></li>
+          <li style="--c:#A414B8"><b>MH</b><span>Maharashtra</span></li>
+          <li style="--c:#D3128F"><b>1973</b><span>Year of incorporation</span></li>
+          <li style="--c:#DF1F66"><b>PLC</b><span>Public limited company</span></li>
+          <li style="--c:#D9304A"><b>019786</b><span>Registration number</span></li>
+        </ol>
+        <figcaption>Reliance Industries’ number, split the way the checker splits it.</figcaption>
+      </figure>
+    </article>
+
+    <div class="pair">
+      <article>
+        <h3>AI Resume Analyzer</h3>
+        <p class="when">July 2026, Python and large language models</p>
+        <p class="copy">Compares a resume with a job description and says what is missing. I designed the prompts so the feedback comes back in the same structure each time.</p>
+        <ol class="steps">
+          <li>Read the resume</li>
+          <li>Pull out the skills</li>
+          <li>Match them to the job description</li>
+          <li>Report the gaps and what to do about them</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Pathfinding Visualizer</h3>
+        <p class="when">February 2026, Python</p>
+        <p class="copy">Shows how breadth-first and depth-first search explore a grid, with the queue, stack and visited tracking written from scratch. The one at the top of this page is a browser version of the same idea.</p>
+        <div class="versus">
+          <figure><canvas id="m1" role="img" aria-label="Breadth-first search on a small maze"></canvas><figcaption id="c1"></figcaption></figure>
+          <figure><canvas id="m2" role="img" aria-label="Depth-first search on the same maze"></canvas><figcaption id="c2"></figcaption></figure>
+        </div>
+      </article>
+    </div>
+
+    <article class="also">
+      <p><strong>Hangman</strong>, January 2026. A console game in C, split into small functions, that handles repeated guesses and invalid input.</p>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="rows">
+      <div><dt>Languages</dt><dd>Python, C++, C, SQL</dd></div>
+      <div><dt>AI</dt><dd>Generative AI, large language models, prompt engineering, AI application development</dd></div>
+      <div><dt>Algorithms</dt><dd>Trees, graphs, binary search, recursion, dynamic programming. More than 300 problems solved on <a href="https://leetcode.com/u/yvsh119/">LeetCode</a>.</dd></div>
+      <div><dt>Computer science</dt><dd>Object-oriented programming, operating systems, computer networks, databases</dd></div>
+      <div><dt>Tools</dt><dd>Git, GitHub, VS Code, Linux</dd></div>
+    </dl>
+  </section>
+
+  <section id="background">
+    <h2>Background</h2>
+    <div class="two">
+      <div>
+        <h3>Industrial trainee, BSNL</h3>
+        <p class="when">June to July 2026</p>
+        <p>Studied how a national telecom network works: GSM, optical fibre, switching and broadband. Got practical exposure to network architecture, protocols and troubleshooting.</p>
+        <p>I also completed a C++ and data structures course on Udemy.</p>
+      </div>
+      <div>
+        <div class="school"><strong>Jaypee Institute of Information Technology, Noida</strong><div class="mark">7.65</div><span>CGPA in B.E. Electronics and Communication, 2023 to 2027</span></div>
+        <div class="school"><strong>SR International Academy, Bharatpur</strong><div class="mark">86%</div><span>Senior Secondary, CBSE, 2023</span></div>
+        <div class="school"><strong>SR International Academy, Bharatpur</strong><div class="mark">93%</div><span>Secondary, CBSE, 2021</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="contact" id="contact">
+  <h2>Contact</h2>
+  <p>I’m looking for software internships and entry-level roles. Email is the quickest way to reach me.</p>
+  <a class="mail" href="mailto:yashtak119@gmail.com">yashtak119@gmail.com</a>
+  <div class="links">
+    <a href="tel:+917877329788">+91 78773 29788</a>
+    <a href="https://www.linkedin.com/in/yash-tank-599596367/">LinkedIn</a>
+    <a href="https://github.com/yashtak119">GitHub</a>
+    <a href="https://leetcode.com/u/yvsh119/">LeetCode</a>
+  </div>
+  <footer>Yash Tank, 2026</footer>
+</div>
+
+<script>
+(() => {
+  const RAMP = [[74,24,226],[122,22,214],[190,16,170],[226,24,110],[242,52,70],[255,107,31]];
+  const COLORS = Array.from({length: 64}, (_, i) => {
+    const x = i / 63 * (RAMP.length - 1), k = Math.min(RAMP.length - 2, x | 0), f = x - k;
+    return `rgb(${RAMP[k].map((v, j) => Math.round(v + (RAMP[k + 1][j] - v) * f)).join()})`;
+  });
+
+  function search(kind, g) {
+    const {cols, rows, walls, start, end} = g, n = cols * rows;
+    const from = new Int32Array(n).fill(-1), depth = new Int32Array(n), order = [];
+    const seen = new Uint8Array(n), list = [start];
+    let head = 0, found = false;
+    from[start] = start;
+    if (kind === 'bfs') seen[start] = 1;
+    while (head < list.length) {
+      const at = kind === 'bfs' ? list[head++] : list.pop();
+      if (kind === 'dfs') { if (seen[at]) continue; seen[at] = 1; }
+      order.push(at);
+      if (at === end) { found = true; break; }
+      const x = at % cols, y = at / cols | 0;
+      const next = [x < cols - 1 ? at + 1 : -1, y < rows - 1 ? at + cols : -1, x ? at - 1 : -1, y ? at - cols : -1];
+      if (kind === 'dfs') next.reverse();
+      for (const to of next) {
+        if (to < 0 || walls[to] || seen[to]) continue;
+        if (kind === 'bfs') seen[to] = 1;
+        from[to] = at; depth[to] = depth[at] + 1;
+        list.push(to);
+      }
+    }
+    const shade = new Float32Array(n);
+    const most = kind === 'bfs' ? depth[order[order.length - 1]] || 1 : order.length;
+    order.forEach((c, i) => { shade[c] = (kind === 'bfs' ? depth[c] : i) / most; });
+    const path = [];
+    if (found) { let c = end; while (c !== start) { path.push(c); c = from[c]; } path.push(start); path.reverse(); }
+    return {order, shade, path, found};
+  }
+
+  function paint(ctx, g, r, seenCount, pathCount) {
+    const {cols, rows, cell, walls} = g, gap = Math.max(.6, cell * .07);
+    ctx.fillStyle = '#2312D2';
+    ctx.fillRect(0, 0, cols * cell, rows * cell);
+    ctx.fillStyle = '#3425DD';
+    for (let c = 0; c < walls.length; c++)
+      if (!walls[c]) ctx.fillRect(c % cols * cell + gap, (c / cols | 0) * cell + gap, cell - 2 * gap, cell - 2 * gap);
+    for (let i = 0; i < seenCount; i++) {
+      const c = r.order[i];
+      ctx.fillStyle = COLORS[Math.min(63, r.shade[c] * 63 | 0)];
+      ctx.fillRect(c % cols * cell + gap / 2, (c / cols | 0) * cell + gap / 2, cell - gap, cell - gap);
+    }
+    ctx.fillStyle = '#fff';
+    for (let c = 0; c < walls.length; c++)
+      if (walls[c]) {
+        const x = Math.floor(c % cols * cell), y = Math.floor((c / cols | 0) * cell);
+        ctx.fillRect(x, y, Math.ceil((c % cols + 1) * cell) - x, Math.ceil(((c / cols | 0) + 1) * cell) - y);
+      }
+    const mid = c => [(c % cols + .5) * cell, ((c / cols | 0) + .5) * cell];
+    if (pathCount > 1) {
+      ctx.beginPath();
+      for (let i = 0; i < pathCount; i++) ctx.lineTo(...mid(r.path[i]));
+      ctx.lineJoin = ctx.lineCap = 'round';
+      ctx.strokeStyle = '#FFE45C'; ctx.lineWidth = Math.max(2, cell * .42); ctx.stroke();
+    }
+    for (const c of [g.start, g.end]) {
+      const [x, y] = mid(c);
+      ctx.beginPath(); ctx.arc(x, y, Math.max(5, cell * .95), 0, 7); ctx.fillStyle = '#120B45'; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, Math.max(3.5, cell * .66), 0, 7); ctx.fillStyle = '#FFE45C'; ctx.fill();
+    }
+  }
+
+  function fit(canvas, w, h) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
+
+  const E = 'XXX...XXX', F = 'XXXXXXXXX', M = '...XXX...';
+  const GLYPHS = {
+    Y: [[5, E], [1, 'XXXX.XXXX'], [2, '.XXXXXXX.'], [1, '..XXXXX..'], [7, M]],
+    A: [[1, '.XXXXXXX.'], [2, F], [4, E], [3, F], [6, E]],
+    S: [[1, '.XXXXXXXX'], [2, F], [3, 'XXX......'], [1, 'XXXXXXXX.'], [2, F], [1, '.XXXXXXXX'], [3, '......XXX'], [2, F], [1, 'XXXXXXXX.']],
+    H: [[6, E], [3, F], [7, E]],
+    T: [[3, F], [13, M]],
+    N: [[3, E], [2, 'XXXX..XXX'], [3, 'XXXXX.XXX'], [3, 'XXX.XXXXX'], [2, 'XXX..XXXX'], [3, E]],
+    K: [[4, E], [1, 'XXX..XXXX'], [1, 'XXX.XXXX.'], [1, 'XXXXXXX..'], [2, 'XXXXXX...'], [1, 'XXXXXXX..'], [1, 'XXX.XXXX.'], [1, 'XXX..XXXX'], [4, E]],
+  };
+
+  const canvas = document.getElementById('field'), status = document.getElementById('status');
+  const buttons = {bfs: document.getElementById('bfs'), dfs: document.getElementById('dfs')};
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const nf = new Intl.NumberFormat('en-IN');
+  let g, ctx, result, kind = 'bfs', frame = 0, width = 0;
+
+  function word(text, x, y) {
+    for (const ch of text) {
+      let row = y;
+      for (const [times, bits] of GLYPHS[ch]) for (let t = 0; t < times; t++, row++)
+        for (let i = 0; i < 9; i++) if (bits[i] === 'X') g.walls[row * g.cols + x + i] = 1;
+      x += 11;
+    }
+  }
+
+  function build() {
+    width = canvas.clientWidth;
+    const narrow = width < 760, cols = narrow ? 50 : 103, cell = width / cols;
+    const rows = narrow ? 47 : Math.max(26, Math.min(40, Math.round(innerHeight * .56 / cell)));
+    canvas.style.height = rows * cell + 'px';
+    g = {cols, rows, cell, walls: new Uint8Array(cols * rows)};
+    ctx = fit(canvas, width, rows * cell);
+    if (narrow) { word('YASH', 4, 6); word('TANK', 4, 25); }
+    else { const y = (rows - 16) >> 1; word('YASH', 6, y); word('TANK', 55, y); }
+    const mid = narrow ? 23 : rows >> 1;
+    g.start = mid * cols + 2; g.end = mid * cols + cols - 3;
+    if (narrow) { g.start = 3 * cols + 2; g.end = (rows - 3) * cols + cols - 3; }
+  }
+
+  function report() {
+    const name = kind === 'bfs' ? 'Shortest path' : 'First path it found';
+    status.textContent = result.found
+      ? `${name}: ${nf.format(result.path.length - 1)} steps, after searching ${nf.format(result.order.length)} cells.`
+      : 'No way through. Erase a wall or press Reset.';
+  }
+
+  function run(animate) {
+    cancelAnimationFrame(frame);
+    result = search(kind, g);
+    const all = result.order.length, steps = result.path.length;
+    if (!animate || calm.matches) { paint(ctx, g, result, all, steps); report(); return; }
+    status.textContent = 'Searching';
+    const t0 = performance.now();
+    const tick = now => {
+      const a = Math.max(0, Math.min(1, (now - t0) / 2400)), b = Math.max(0, Math.min(1, (now - t0 - 2400) / 800));
+      paint(ctx, g, result, Math.ceil(all * a), Math.ceil(steps * b));
+      if (b < 1) frame = requestAnimationFrame(tick); else report();
+    };
+    frame = requestAnimationFrame(tick);
+  }
+
+  for (const k in buttons) buttons[k].onclick = () => {
+    kind = k;
+    for (const j in buttons) buttons[j].setAttribute('aria-pressed', j === k);
+    run(true);
+  };
+  document.getElementById('reset').onclick = () => { build(); run(true); };
+
+  let drag = null, last = -1;
+  const spot = e => {
+    const b = canvas.getBoundingClientRect();
+    return {x: Math.max(0, Math.min(g.cols - 1, (e.clientX - b.left) / g.cell | 0)), y: Math.max(0, Math.min(g.rows - 1, (e.clientY - b.top) / g.cell | 0))};
+  };
+  const marker = p => {
+    const reach = Math.max(2, 22 / g.cell);
+    return ['start', 'end'].find(k => Math.hypot(g[k] % g.cols - p.x, (g[k] / g.cols | 0) - p.y) <= reach);
+  };
+  const move = p => {
+    const c = p.y * g.cols + p.x;
+    if (c === last) return;
+    if (drag === 'start' || drag === 'end') { if (g.walls[c]) return; g[drag] = c; }
+    else {
+      const l = last < 0 ? c : last, lx = l % g.cols, ly = l / g.cols | 0, n = Math.max(Math.abs(p.x - lx), Math.abs(p.y - ly), 1);
+      for (let i = 0; i <= n; i++) {
+        const at = Math.round(ly + (p.y - ly) * i / n) * g.cols + Math.round(lx + (p.x - lx) * i / n);
+        if (at !== g.start && at !== g.end) g.walls[at] = drag === 'wall' ? 1 : 0;
+      }
+    }
+    last = c; run(false);
+  };
+  canvas.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    const p = spot(e);
+    drag = marker(p) || (g.walls[p.y * g.cols + p.x] ? 'erase' : 'wall');
+    last = -1; canvas.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'mouse' || drag === 'start' || drag === 'end') move(p);
+  });
+  canvas.addEventListener('pointermove', e => {
+    const p = spot(e);
+    if (drag) move(p); else canvas.classList.toggle('grab', !!marker(p));
+  });
+  canvas.addEventListener('pointerup', e => { if (drag) move(spot(e)); drag = null; });
+  canvas.addEventListener('pointercancel', () => { drag = null; });
+  canvas.addEventListener('touchstart', e => { if (marker(spot(e.touches[0]))) e.preventDefault(); }, {passive: false});
+  canvas.addEventListener('keydown', e => {
+    const d = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const x = g.end % g.cols + d[0], y = (g.end / g.cols | 0) + d[1], c = y * g.cols + x;
+    if (x < 0 || y < 0 || x >= g.cols || y >= g.rows || g.walls[c]) return;
+    g.end = c; run(false);
+  });
+
+  const MAZE = [
+    '.....................', '.......X.............', '.......X......X......', '...X...X......X......', '...X...X......X......',
+    '...X...XXXXX..X......', '...X..........X......', '.S.X..........X....E.', '...X..........X......', '...XXXXXX..XXXX......',
+    '...........X.........', '...........X.........', '......X....X.........', '......X..............', '......X..............'];
+  function minis() {
+    const flat = MAZE.join('');
+    for (const [id, cap, k] of [['m1', 'c1', 'bfs'], ['m2', 'c2', 'dfs']]) {
+      const el = document.getElementById(id), w = el.clientWidth;
+      const m = {cols: 21, rows: 15, cell: w / 21, walls: Uint8Array.from(flat, c => c === 'X' ? 1 : 0), start: flat.indexOf('S'), end: flat.indexOf('E')};
+      const r = search(k, m);
+      paint(fit(el, w, w / 21 * 15), m, r, r.order.length, r.path.length);
+      document.getElementById(cap).textContent = `${k === 'bfs' ? 'Breadth-first' : 'Depth-first'}: ${r.path.length - 1} steps`;
+    }
+  }
+
+  build(); run(true); minis();
+  let wait;
+  addEventListener('resize', () => {
+    clearTimeout(wait);
+    wait = setTimeout(() => { if (canvas.clientWidth !== width) { build(); run(false); minis(); } }, 150);
+  });
+})();
+</script>
+</body>
+</html>
